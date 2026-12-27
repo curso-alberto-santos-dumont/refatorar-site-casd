@@ -1,21 +1,21 @@
 import type { StaticImageData } from "next/image";
-import foto1970 from "@/assets/historia/1970.jpg";
-import foto1993 from "@/assets/historia/1993.jpg";
-import foto1997 from "@/assets/historia/1997.jpg";
-import foto2006 from "@/assets/historia/2006.jpg";
-import foto2010 from "@/assets/historia/2010.jpg";
-import foto2017 from "@/assets/historia/2017.jpg";
-import foto2025Ongs from "@/assets/historia/2025-ongs.jpg";
-import foto2025Vanguarda from "@/assets/historia/2025-vanguarda.jpg";
-import fotoAtual from "@/assets/historia/atual.jpg";
+import foto1970 from "@/assets/history/1970.jpg";
+import foto1993 from "@/assets/history/1993.jpg";
+import foto1997 from "@/assets/history/1997.jpg";
+import foto2006 from "@/assets/history/2006.jpg";
+import foto2010 from "@/assets/history/2010.jpg";
+import foto2017 from "@/assets/history/2017.jpg";
+import foto2025Ongs from "@/assets/history/2025-ongs.jpg";
+import foto2025Vanguarda from "@/assets/history/2025-vanguarda.jpg";
+import fotoAtual from "@/assets/history/today.jpg";
 
-export type Marco = {
+export type Milestone = {
   titulo: string;
   paragrafos: string[];
   fotos: { src: StaticImageData; alt: string }[];
 };
 
-export const marcos: Marco[] = [
+export const marcos: Milestone[] = [
   {
     titulo: "1970 - Criação do curso",
     paragrafos: [

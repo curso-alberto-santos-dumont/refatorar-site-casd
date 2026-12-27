@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
-import { Cabecalho } from "@/components/cabecalho";
-import { Rodape } from "@/components/rodape";
+import { Header } from "@/components/header";
+import { Footer } from "@/components/footer";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -28,11 +28,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Ir para o conteúdo
         </a>
-        <Cabecalho />
+        <Header />
         <main id="conteudo" className="flex-1">
           {children}
         </main>
-        <Rodape />
+        <Footer />
       </body>
     </html>
   );

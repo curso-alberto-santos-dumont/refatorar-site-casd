@@ -8,7 +8,7 @@ const DURACAO_MS = 2000;
  * Anima de 0 até `valor` quando entra na tela. O servidor já entrega o valor
  * final e os quadros são escritos direto no DOM, sem re-renderizar.
  */
-export function Contador({ valor }: { valor: number }) {
+export function Counter({ valor }: { valor: number }) {
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
@@ -21,12 +21,12 @@ export function Contador({ valor }: { valor: number }) {
       observador.disconnect();
       const inicio = performance.now();
 
-      const animar = (agora: number) => {
+      const animate = (agora: number) => {
         const progresso = Math.min(Math.max((agora - inicio) / DURACAO_MS, 0), 1);
         no.textContent = String(Math.round(valor * progresso));
-        if (progresso < 1) quadro = requestAnimationFrame(animar);
+        if (progresso < 1) quadro = requestAnimationFrame(animate);
       };
-      quadro = requestAnimationFrame(animar);
+      quadro = requestAnimationFrame(animate);
     });
     observador.observe(no);
 

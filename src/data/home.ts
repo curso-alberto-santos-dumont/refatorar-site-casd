@@ -1,20 +1,20 @@
 import type { StaticImageData } from "next/image";
-import aluno from "@/assets/banners/aluno.jpg";
-import doador from "@/assets/banners/doador.jpg";
+import aluno from "@/assets/banners/student.jpg";
+import doador from "@/assets/banners/donor.jpg";
 import epcar from "@/assets/banners/epcar.jpg";
-import parceiro from "@/assets/banners/parceiro.jpg";
-import professor from "@/assets/banners/professor.jpg";
-import bain from "@/assets/parceiros/bain.png";
-import brasilCursinhos from "@/assets/parceiros/brasilcursinhos.png";
-import camara from "@/assets/parceiros/camara.png";
-import eduqo from "@/assets/parceiros/eduqo.png";
-import ita from "@/assets/parceiros/ita.png";
-import medalhei from "@/assets/parceiros/medalhei.png";
-import patria from "@/assets/parceiros/patria.png";
-import poliedro from "@/assets/parceiros/poliedro.png";
-import pranic from "@/assets/parceiros/pranic.png";
-import semear from "@/assets/parceiros/semear.png";
-import tarkett from "@/assets/parceiros/tarkett.png";
+import parceiro from "@/assets/banners/partner.jpg";
+import professor from "@/assets/banners/teacher.jpg";
+import bain from "@/assets/partners/bain.png";
+import brasilCursinhos from "@/assets/partners/brasilcursinhos.png";
+import camara from "@/assets/partners/city-council.png";
+import eduqo from "@/assets/partners/eduqo.png";
+import ita from "@/assets/partners/ita.png";
+import medalhei from "@/assets/partners/medalhei.png";
+import patria from "@/assets/partners/patria.png";
+import poliedro from "@/assets/partners/poliedro.png";
+import pranic from "@/assets/partners/pranic.png";
+import semear from "@/assets/partners/semear.png";
+import tarkett from "@/assets/partners/tarkett.png";
 
 export type Banner = {
   titulo: string;

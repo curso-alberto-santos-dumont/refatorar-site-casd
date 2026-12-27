@@ -1,7 +1,7 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 
-type CabecalhoPaginaProps = {
+type PageHeaderProps = {
   titulo: string;
   /** Rótulo da página na trilha de navegação. */
   trilha: string;
@@ -9,7 +9,7 @@ type CabecalhoPaginaProps = {
 };
 
 /** Faixa com foto, filtro azul e título das páginas internas. */
-export function CabecalhoPagina({ titulo, trilha, imagem }: CabecalhoPaginaProps) {
+export function PageHeader({ titulo, trilha, imagem }: PageHeaderProps) {
   return (
     <div className="relative isolate flex min-h-64 flex-col items-center justify-center gap-2 px-6 py-12 text-center text-white">
       <Image src={imagem} alt="" fill preload sizes="100vw" className="-z-20 object-cover" />

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { parceiros } from "@/data/inicio";
+import { parceiros } from "@/data/home";
 
 function Logos({ copia = false }: { copia?: boolean }) {
   return (
@@ -17,7 +17,7 @@ function Logos({ copia = false }: { copia?: boolean }) {
 }
 
 /** Rolagem contínua só com CSS: a segunda lista é uma cópia para emendar o laço. */
-export function EsteiraParceiros() {
+export function PartnersMarquee() {
   return (
     <div className="overflow-hidden">
       <div className="flex w-max animate-esteira hover:[animation-play-state:paused] motion-reduce:w-auto motion-reduce:animate-none">

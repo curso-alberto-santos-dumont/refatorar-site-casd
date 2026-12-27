@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import topo from "@/assets/banners/topo-historia.jpg";
-import { CabecalhoPagina } from "@/components/cabecalho-pagina";
-import { FaixaRedesSociais } from "@/components/redes-sociais";
-import { Titulo } from "@/components/titulo";
-import { type Marco, marcos } from "@/data/historia";
+import topo from "@/assets/banners/history-header.jpg";
+import { PageHeader } from "@/components/page-header";
+import { SocialLinksBanner } from "@/components/social-links";
+import { Heading } from "@/components/heading";
+import { type Milestone, marcos } from "@/data/history";
 
 export const metadata: Metadata = {
   title: "Nossa história",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 /** Os marcos se alternam: fundo branco com foto à esquerda, fundo azul com foto à direita. */
-function SecaoMarco({ marco, azul }: { marco: Marco; azul: boolean }) {
+function MilestoneSection({ marco, azul }: { marco: Milestone; azul: boolean }) {
   return (
     <section className={azul ? "faixa-v bg-azul py-20 text-white" : "py-10"}>
       <div className="container-site grid items-center gap-8 md:grid-cols-12 md:gap-12">
@@ -31,7 +31,7 @@ function SecaoMarco({ marco, azul }: { marco: Marco; azul: boolean }) {
           ))}
         </div>
         <div className={`md:col-span-7 ${azul ? "md:text-right" : ""}`}>
-          <Titulo>{marco.titulo}</Titulo>
+          <Heading>{marco.titulo}</Heading>
           {marco.paragrafos.map((paragrafo) => (
             <p key={paragrafo} className="mt-4 text-lg leading-relaxed">
               {paragrafo}
@@ -43,18 +43,18 @@ function SecaoMarco({ marco, azul }: { marco: Marco; azul: boolean }) {
   );
 }
 
-export default function PaginaNossaHistoria() {
+export default function HistoryPage() {
   return (
     <>
-      <CabecalhoPagina titulo="Nossa história" trilha="Nossa história" imagem={topo} />
+      <PageHeader titulo="Nossa história" trilha="Nossa história" imagem={topo} />
       <div className="pt-6">
         {marcos.map((marco, i) => (
-          <SecaoMarco key={marco.titulo} marco={marco} azul={i % 2 === 1} />
+          <MilestoneSection key={marco.titulo} marco={marco} azul={i % 2 === 1} />
         ))}
       </div>
       {/* Sobe para emendar com a borda em "V" do último marco. */}
       <div className="-mt-11">
-        <FaixaRedesSociais />
+        <SocialLinksBanner />
       </div>
     </>
   );

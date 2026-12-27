@@ -1,11 +1,11 @@
 import Link from "next/link";
 import type { ComponentProps } from "react";
-import { rotasPendentes } from "@/data/navegacao";
+import { rotasPendentes } from "@/data/navigation";
 
-type LinkSiteProps = Omit<ComponentProps<"a">, "href"> & { href: string };
+type SiteLinkProps = Omit<ComponentProps<"a">, "href"> & { href: string };
 
 /** Link único do site: resolve sozinho endereços externos e rotas ainda não migradas. */
-export function LinkSite({ href, ...props }: LinkSiteProps) {
+export function SiteLink({ href, ...props }: SiteLinkProps) {
   if (href.startsWith("http")) {
     return <a href={href} target="_blank" rel="noopener noreferrer" {...props} />;
   }

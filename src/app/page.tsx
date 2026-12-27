@@ -1,25 +1,25 @@
 import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
 import Image from "next/image";
-import capaVideo from "@/assets/historia/atual.jpg";
-import fundoNumeros from "@/assets/marca/fundo-numeros.png";
-import logoCasdinho from "@/assets/marca/logo-casdinho.png";
-import logoCasdvest from "@/assets/marca/logo-casdvest.png";
-import sede from "@/assets/marca/sede-desenho.png";
-import { BotaoLink } from "@/components/botao";
-import { Carrossel } from "@/components/carrossel";
-import { Contador } from "@/components/contador";
-import { EsteiraParceiros } from "@/components/esteira-parceiros";
-import { Titulo } from "@/components/titulo";
-import { VideoYoutube } from "@/components/video-youtube";
-import { type Banner, banners, numeros, urlNewsletter } from "@/data/inicio";
+import capaVideo from "@/assets/history/today.jpg";
+import fundoNumeros from "@/assets/brand/numbers-background.png";
+import logoCasdinho from "@/assets/brand/logo-casdinho.png";
+import logoCasdvest from "@/assets/brand/logo-casdvest.png";
+import sede from "@/assets/brand/headquarters-drawing.png";
+import { ButtonLink } from "@/components/button";
+import { Carousel } from "@/components/carousel";
+import { Counter } from "@/components/counter";
+import { PartnersMarquee } from "@/components/partners-marquee";
+import { Heading } from "@/components/heading";
+import { YoutubeVideo } from "@/components/youtube-video";
+import { type Banner, banners, numeros, urlNewsletter } from "@/data/home";
 
 // Usada só nos banners: declarada aqui para não ser pré-carregada nas demais páginas.
 const montserrat = Montserrat({ subsets: ["latin"] });
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-function SlideBanner({ banner, primeiro }: { banner: Banner; primeiro: boolean }) {
+function BannerSlide({ banner, primeiro }: { banner: Banner; primeiro: boolean }) {
   return (
     <div className={`${montserrat.className} relative isolate flex flex-col items-center justify-center gap-5 px-6 py-16 text-center md:px-20`}>
       <Image
@@ -40,9 +40,9 @@ function SlideBanner({ banner, primeiro }: { banner: Banner; primeiro: boolean }
       <ul className="flex max-w-2xl flex-wrap justify-center gap-4">
         {banner.links.map((link) => (
           <li key={link.href}>
-            <BotaoLink href={link.href} variante="banner">
+            <ButtonLink href={link.href} variante="banner">
               {link.rotulo}
-            </BotaoLink>
+            </ButtonLink>
           </li>
         ))}
       </ul>
@@ -50,14 +50,14 @@ function SlideBanner({ banner, primeiro }: { banner: Banner; primeiro: boolean }
   );
 }
 
-export default function PaginaInicio() {
+export default function HomePage() {
   return (
     <>
-      <Carrossel rotulo="Destaques">
+      <Carousel rotulo="Destaques">
         {banners.map((banner, i) => (
-          <SlideBanner key={banner.titulo} banner={banner} primeiro={i === 0} />
+          <BannerSlide key={banner.titulo} banner={banner} primeiro={i === 0} />
         ))}
-      </Carrossel>
+      </Carousel>
 
       <h1 className="container-site max-w-3xl py-16 text-center text-3xl leading-tight font-semibold text-azul md:py-20 md:text-5xl">
         Seja bem-vindo ao maior cursinho popular do Brasil.
@@ -65,18 +65,18 @@ export default function PaginaInicio() {
 
       <section className="container-site grid items-center gap-10 md:grid-cols-2">
         <div>
-          <Titulo>Curso Alberto Santos Dumont</Titulo>
+          <Heading>Curso Alberto Santos Dumont</Heading>
           <p className="my-6 text-lg leading-relaxed">
             Nossa ONG trabalha há 27 anos com o objetivo de dar oportunidades para jovens e crianças em
             situação de vulnerabilidade socioeconômica fornecendo educação de qualidade de forma gratuita.
           </p>
-          <BotaoLink href="/nossa-historia/">Mais informações</BotaoLink>
+          <ButtonLink href="/nossa-historia/">Mais informações</ButtonLink>
         </div>
         <Image src={sede} alt="Desenho da sede do CASD" sizes="(min-width: 768px) 550px, 100vw" />
       </section>
 
       <section className="container-site grid items-center gap-10 py-16 md:grid-cols-2">
-        <VideoYoutube
+        <YoutubeVideo
           id="TB9sWTVUqJk"
           titulo="Vídeo institucional do CASD"
           capa={
@@ -109,12 +109,12 @@ export default function PaginaInicio() {
 
       <section className="relative isolate mx-2 bg-azul-escuro px-6 py-16 text-center text-white">
         <Image src={fundoNumeros} alt="" fill sizes="100vw" className="-z-10 object-cover" />
-        <Titulo cor="branco">Nossos números</Titulo>
+        <Heading cor="branco">Nossos números</Heading>
         <ul className="mx-auto mt-8 flex max-w-5xl flex-wrap justify-center gap-y-10">
           {numeros.map(({ valor, rotulo }) => (
             <li key={rotulo} className="w-full md:w-1/2">
               <p className="text-6xl leading-tight font-semibold text-amarelo tabular-nums">
-                +<Contador valor={valor} />
+                +<Counter valor={valor} />
               </p>
               <p className="text-lg font-semibold">{rotulo}</p>
             </li>
@@ -123,14 +123,14 @@ export default function PaginaInicio() {
       </section>
 
       <div className="px-6 pt-6 text-center">
-        <BotaoLink href={urlNewsletter} variante="ciano" className="uppercase">
+        <ButtonLink href={urlNewsletter} variante="ciano" className="uppercase">
           Inscreva-se na nossa newsletter aqui!
-        </BotaoLink>
+        </ButtonLink>
       </div>
 
       <section className="py-14">
-        <Titulo className="mb-8 text-center">Nossos Parceiros</Titulo>
-        <EsteiraParceiros />
+        <Heading className="mb-8 text-center">Nossos Parceiros</Heading>
+        <PartnersMarquee />
       </section>
     </>
   );

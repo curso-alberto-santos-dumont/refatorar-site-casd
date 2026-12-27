@@ -1,10 +1,10 @@
-export type ItemMenu =
+export type MenuItem =
   | { rotulo: string; href: string }
   | { rotulo: string; itens: { rotulo: string; href: string }[] };
 
 export const urlDoacao = "https://casd.colabore.org/apoieaeducacao";
 
-export const menu: ItemMenu[] = [
+export const menu: MenuItem[] = [
   { rotulo: "Início", href: "/" },
   { rotulo: "Nossa história", href: "/nossa-historia/" },
   {
