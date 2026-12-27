@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-poppins), sans-serif;
+}
+
+@theme {
+  --color-amarelo: #f9b342;
+  --color-azul: #3192b3;
+  --color-azul-escuro: #1c7d9e;
+  --color-ciano: #44aec3;
+  --color-grafite: #54595f;
+  --color-texto: #6b6b6b;
+
+  --animate-esteira: esteira 40s linear infinite;
+
+  @keyframes esteira {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-sans text-texto antialiased;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-amarelo;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility container-site {
+  @apply mx-auto w-full max-w-6xl px-6;
+}
+
+/* Faixa com as bordas superior e inferior em "V" da página Nossa história. */
+@utility faixa-v {
+  --v: clamp(1.25rem, 3vw, 2.75rem);
+  clip-path: polygon(
+    0 0,
+    74% var(--v),
+    100% 0,
+    100% calc(100% - var(--v)),
+    74% 100%,
+    0 calc(100% - var(--v))
+  );
+}
