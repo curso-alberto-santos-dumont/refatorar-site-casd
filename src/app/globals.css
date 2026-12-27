@@ -1,0 +1,64 @@
+/* Only scan `src`: otherwise the skill examples in `.claude` end up in the CSS. */
+@import "tailwindcss" source("../");
+
+@theme inline {
+  --font-sans: var(--font-poppins), sans-serif;
+}
+
+@theme {
+  --color-brand-yellow: #f9b342;
+  --color-brand-blue: #3192b3;
+  --color-brand-blue-dark: #1c7d9e;
+  --color-brand-cyan: #44aec3;
+  --color-brand-gray: #54595f;
+  --color-body: #6b6b6b;
+
+  --animate-marquee: marquee 40s linear infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-sans text-body antialiased;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-yellow;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility site-container {
+  @apply mx-auto w-full max-w-6xl px-6;
+}
+
+/* Band with "V"-shaped top and bottom edges, used on the history page. */
+@utility v-band {
+  --v: clamp(1.25rem, 3vw, 2.75rem);
+  clip-path: polygon(
+    0 0,
+    74% var(--v),
+    100% 0,
+    100% calc(100% - var(--v)),
+    74% 100%,
+    0 calc(100% - var(--v))
+  );
+}
