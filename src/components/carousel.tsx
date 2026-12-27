@@ -3,35 +3,35 @@
 import { Children, type ReactNode, useEffect, useState } from "react";
 import { PauseIcon, PlayIcon, ChevronIcon } from "./icons";
 
-const INTERVALO_MS = 7000;
+const INTERVAL_MS = 7000;
 
-const estiloSeta = "absolute top-1/2 z-10 hidden -translate-y-1/2 p-3 text-3xl text-amarelo md:block";
+const arrowStyles = "absolute top-1/2 z-10 hidden -translate-y-1/2 p-3 text-3xl text-brand-yellow md:block";
 
-/** Recebe os slides já renderizados no servidor; aqui fica só a interação. */
-export function Carousel({ rotulo, children }: { rotulo: string; children: ReactNode }) {
+/** Receives slides already rendered on the server; only the interaction lives here. */
+export function Carousel({ label, children }: { label: string; children: ReactNode }) {
   const slides = Children.toArray(children);
   const total = slides.length;
   const [current, setCurrent] = useState(0);
   const [paused, setPaused] = useState(false);
   const [held, setHeld] = useState(false);
-  const parado = paused || held;
+  const stopped = paused || held;
 
-  // Depender de `current` reinicia a contagem também após a navegação manual.
+  // Depending on `current` also restarts the timer after manual navigation.
   useEffect(() => {
-    if (parado || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setTimeout(() => setCurrent((i) => (i + 1) % total), INTERVALO_MS);
+    if (stopped || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setTimeout(() => setCurrent((i) => (i + 1) % total), INTERVAL_MS);
     return () => clearTimeout(id);
-  }, [current, parado, total]);
+  }, [current, stopped, total]);
 
   return (
     <section
       aria-roledescription="carrossel"
-      aria-label={rotulo}
+      aria-label={label}
       onMouseEnter={() => setHeld(true)}
       onMouseLeave={() => setHeld(false)}
       onFocus={() => setHeld(true)}
       onBlur={() => setHeld(false)}
-      className="relative grid min-h-[600px] overflow-hidden bg-azul"
+      className="relative grid min-h-[600px] overflow-hidden bg-brand-blue"
     >
       {slides.map((slide, i) => (
         <div
@@ -50,7 +50,7 @@ export function Carousel({ rotulo, children }: { rotulo: string; children: React
         type="button"
         aria-label="Slide anterior"
         onClick={() => setCurrent((i) => (i - 1 + total) % total)}
-        className={`${estiloSeta} left-3`}
+        className={`${arrowStyles} left-3`}
       >
         <ChevronIcon className="rotate-180" />
       </button>
@@ -58,12 +58,12 @@ export function Carousel({ rotulo, children }: { rotulo: string; children: React
         type="button"
         aria-label="Próximo slide"
         onClick={() => setCurrent((i) => (i + 1) % total)}
-        className={`${estiloSeta} right-3`}
+        className={`${arrowStyles} right-3`}
       >
         <ChevronIcon />
       </button>
 
-      <div className="absolute inset-x-0 bottom-3 z-10 flex items-center justify-center text-amarelo">
+      <div className="absolute inset-x-0 bottom-3 z-10 flex items-center justify-center text-brand-yellow">
         {slides.map((_, i) => (
           <button
             key={i}
@@ -73,7 +73,7 @@ export function Carousel({ rotulo, children }: { rotulo: string; children: React
             onClick={() => setCurrent(i)}
             className="p-1.5 opacity-60 aria-[current=true]:opacity-100"
           >
-            <span className="block size-3 rounded-full bg-amarelo" />
+            <span className="block size-3 rounded-full bg-brand-yellow" />
           </button>
         ))}
         <button

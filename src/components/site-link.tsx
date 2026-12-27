@@ -1,10 +1,10 @@
 import Link from "next/link";
 import type { ComponentProps } from "react";
-import { rotasPendentes } from "@/data/navigation";
+import { pendingRoutes } from "@/data/navigation";
 
 type SiteLinkProps = Omit<ComponentProps<"a">, "href"> & { href: string };
 
-/** Link único do site: resolve sozinho endereços externos e rotas ainda não migradas. */
+/** The only link used across the site: handles external URLs and routes not migrated yet. */
 export function SiteLink({ href, ...props }: SiteLinkProps) {
   if (href.startsWith("http")) {
     return <a href={href} target="_blank" rel="noopener noreferrer" {...props} />;
@@ -12,5 +12,5 @@ export function SiteLink({ href, ...props }: SiteLinkProps) {
   if (!href.startsWith("/")) {
     return <a href={href} {...props} />;
   }
-  return <Link href={href} prefetch={rotasPendentes.has(href) ? false : undefined} {...props} />;
+  return <Link href={href} prefetch={pendingRoutes.has(href) ? false : undefined} {...props} />;
 }

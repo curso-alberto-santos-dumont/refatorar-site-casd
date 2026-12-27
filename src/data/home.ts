@@ -1,12 +1,12 @@
 import type { StaticImageData } from "next/image";
-import aluno from "@/assets/banners/student.jpg";
-import doador from "@/assets/banners/donor.jpg";
+import student from "@/assets/banners/student.jpg";
+import donor from "@/assets/banners/donor.jpg";
 import epcar from "@/assets/banners/epcar.jpg";
-import parceiro from "@/assets/banners/partner.jpg";
-import professor from "@/assets/banners/teacher.jpg";
+import partner from "@/assets/banners/partner.jpg";
+import teacher from "@/assets/banners/teacher.jpg";
 import bain from "@/assets/partners/bain.png";
 import brasilCursinhos from "@/assets/partners/brasilcursinhos.png";
-import camara from "@/assets/partners/city-council.png";
+import cityCouncil from "@/assets/partners/city-council.png";
 import eduqo from "@/assets/partners/eduqo.png";
 import ita from "@/assets/partners/ita.png";
 import medalhei from "@/assets/partners/medalhei.png";
@@ -17,77 +17,77 @@ import semear from "@/assets/partners/semear.png";
 import tarkett from "@/assets/partners/tarkett.png";
 
 export type Banner = {
-  titulo: string;
-  texto: string;
-  imagem: StaticImageData;
-  links: { rotulo: string; href: string }[];
+  title: string;
+  text: string;
+  image: StaticImageData;
+  links: { label: string; href: string }[];
 };
 
 export const banners: Banner[] = [
   {
-    titulo: "Resultado Vestibulinho 2027",
-    texto: "Confira o Resultado da 1ª Etapa do Vestibulinho de 2027!",
-    imagem: aluno,
+    title: "Resultado Vestibulinho 2027",
+    text: "Confira o Resultado da 1ª Etapa do Vestibulinho de 2027!",
+    image: student,
     links: [
-      { rotulo: "CASDinho", href: "/vestibulinho-casdinho/" },
-      { rotulo: "CASDvest", href: "/vestibulinho-casdvest/" },
+      { label: "CASDinho", href: "/vestibulinho-casdinho/" },
+      { label: "CASDvest", href: "/vestibulinho-casdvest/" },
     ],
   },
   {
-    titulo: "Seja Doador",
-    texto: "Ajude-nos a mudar a realidade da educação",
-    imagem: doador,
-    links: [{ rotulo: "Doe agora", href: "/seja-doador/" }],
+    title: "Seja Doador",
+    text: "Ajude-nos a mudar a realidade da educação",
+    image: donor,
+    links: [{ label: "Doe agora", href: "/seja-doador/" }],
   },
   {
-    titulo: "Seja Parceiro",
-    texto: "Transforme vidas junto com o CASD",
-    imagem: parceiro,
-    links: [{ rotulo: "Entre em contato", href: "/seja-parceiro/" }],
+    title: "Seja Parceiro",
+    text: "Transforme vidas junto com o CASD",
+    image: partner,
+    links: [{ label: "Entre em contato", href: "/seja-parceiro/" }],
   },
   {
-    titulo: "Resultado Oficial - Turma EPCAr",
-    texto: "Lista de convocados para a entrevista socioeconômica da Turma EPCAR",
-    imagem: epcar,
-    links: [{ rotulo: "Confira aqui", href: "/vestibulinho-epcar/" }],
+    title: "Resultado Oficial - Turma EPCAr",
+    text: "Lista de convocados para a entrevista socioeconômica da Turma EPCAR",
+    image: epcar,
+    links: [{ label: "Confira aqui", href: "/vestibulinho-epcar/" }],
   },
   {
-    titulo: "Seja Professor do CASD",
-    texto: "Inscreva-se no PS. Venha mudar vidas.",
-    imagem: professor,
+    title: "Seja Professor do CASD",
+    text: "Inscreva-se no PS. Venha mudar vidas.",
+    image: teacher,
     links: [
-      { rotulo: "Conheça o CASDinho", href: "/seja-voluntario/" },
-      { rotulo: "Conheça o CASDvest", href: "/seja-voluntario-casdvest/" },
-      { rotulo: "Inscreva-se no PS de Professores", href: "/ps-professores-2026-v1/" },
+      { label: "Conheça o CASDinho", href: "/seja-voluntario/" },
+      { label: "Conheça o CASDvest", href: "/seja-voluntario-casdvest/" },
+      { label: "Inscreva-se no PS de Professores", href: "/ps-professores-2026-v1/" },
       {
-        rotulo: "Manual do Candidato",
+        label: "Manual do Candidato",
         href: "https://cursosantosdumont.org.br/wp-content/uploads/2026/01/Instrucao-ao-Candidato-1.pdf",
       },
     ],
   },
 ];
 
-export const numeros = [
-  { valor: 50, rotulo: "Voluntários administrativos" },
-  { valor: 100, rotulo: "Voluntários professores" },
-  { valor: 900, rotulo: "Alunos atendidos todos os anos" },
-  { valor: 4200, rotulo: "Inscrições de alunos em 2023" },
-  { valor: 5500, rotulo: "Aprovações em nossa história" },
+export const numbers = [
+  { value: 50, label: "Voluntários administrativos" },
+  { value: 100, label: "Voluntários professores" },
+  { value: 900, label: "Alunos atendidos todos os anos" },
+  { value: 4200, label: "Inscrições de alunos em 2023" },
+  { value: 5500, label: "Aprovações em nossa história" },
 ];
 
-export const parceiros: { nome: string; logo: StaticImageData }[] = [
-  { nome: "ITA", logo: ita },
-  { nome: "Câmara Municipal de São José dos Campos", logo: camara },
-  { nome: "Pátria", logo: patria },
-  { nome: "Eduqo", logo: eduqo },
-  { nome: "Pranic", logo: pranic },
-  { nome: "Tarkett", logo: tarkett },
-  { nome: "Brasil Cursinhos", logo: brasilCursinhos },
-  { nome: "Poliedro", logo: poliedro },
-  { nome: "Medalhei", logo: medalhei },
-  { nome: "Bain & Company", logo: bain },
-  { nome: "Instituto Semear", logo: semear },
+export const partners: { name: string; logo: StaticImageData }[] = [
+  { name: "ITA", logo: ita },
+  { name: "Câmara Municipal de São José dos Campos", logo: cityCouncil },
+  { name: "Pátria", logo: patria },
+  { name: "Eduqo", logo: eduqo },
+  { name: "Pranic", logo: pranic },
+  { name: "Tarkett", logo: tarkett },
+  { name: "Brasil Cursinhos", logo: brasilCursinhos },
+  { name: "Poliedro", logo: poliedro },
+  { name: "Medalhei", logo: medalhei },
+  { name: "Bain & Company", logo: bain },
+  { name: "Instituto Semear", logo: semear },
 ];
 
-export const urlNewsletter =
+export const newsletterUrl =
   "https://docs.google.com/forms/d/1V2avr8b_0BTqzuaSLcg2qVB7Yz0YT0CIQxh562wpdO8";

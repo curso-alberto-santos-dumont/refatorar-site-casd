@@ -4,35 +4,35 @@ import type { FormEvent } from "react";
 import { email } from "@/data/contact";
 import { Button } from "./button";
 
-const estiloCampo =
-  "mt-1 block w-full rounded-sm border border-grafite/40 px-4 py-3 text-grafite focus:border-azul";
+const fieldStyles =
+  "mt-1 block w-full rounded-sm border border-brand-gray/40 px-4 py-3 text-brand-gray focus:border-brand-blue";
 
 /**
- * Por decisão do projeto, não envia pelo site: abre o programa de e-mail da
- * pessoa com a mensagem pronta.
+ * By project decision this does not submit through the site: it opens the
+ * visitor's email client with the message ready to send.
  */
 export function ContactForm() {
-  function handleSubmit(evento: FormEvent<HTMLFormElement>) {
-    evento.preventDefault();
-    const dados = new FormData(evento.currentTarget);
-    const assunto = `Contato pelo site - ${dados.get("nome")}`;
-    const corpo = `${dados.get("mensagem")}\n\n${dados.get("nome")}\n${dados.get("email")}`;
-    window.location.href = `mailto:${email}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const subject = `Contato pelo site - ${data.get("name")}`;
+    const body = `${data.get("message")}\n\n${data.get("name")}\n${data.get("email")}`;
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
   return (
-    <form onSubmit={handleSubmit} className="grid gap-6 text-grafite md:grid-cols-2">
+    <form onSubmit={handleSubmit} className="grid gap-6 text-brand-gray md:grid-cols-2">
       <label>
         Nome
-        <input name="nome" required maxLength={100} autoComplete="name" className={estiloCampo} />
+        <input name="name" required maxLength={100} autoComplete="name" className={fieldStyles} />
       </label>
       <label>
         E-mail
-        <input name="email" type="email" required maxLength={150} autoComplete="email" className={estiloCampo} />
+        <input name="email" type="email" required maxLength={150} autoComplete="email" className={fieldStyles} />
       </label>
       <label className="md:col-span-2">
         Mensagem
-        <textarea name="mensagem" required rows={6} maxLength={1500} className={estiloCampo} />
+        <textarea name="message" required rows={6} maxLength={1500} className={fieldStyles} />
       </label>
       <div className="md:col-span-2">
         <Button type="submit">Escrever e-mail</Button>

@@ -4,27 +4,27 @@ import { SiteLink } from "./site-link";
 const base =
   "inline-flex items-center justify-center rounded-sm px-6 py-3 text-center font-medium text-white transition-colors";
 
-const variantes = {
-  azul: "bg-azul hover:bg-azul-escuro",
-  ciano: "bg-ciano hover:bg-azul",
-  amarelo: "bg-amarelo hover:bg-amarelo/85",
-  banner: "border-2 border-white bg-amarelo hover:bg-azul",
+const variants = {
+  blue: "bg-brand-blue hover:bg-brand-blue-dark",
+  cyan: "bg-brand-cyan hover:bg-brand-blue",
+  yellow: "bg-brand-yellow hover:bg-brand-yellow/85",
+  banner: "border-2 border-white bg-brand-yellow hover:bg-brand-blue",
 };
 
-type Variant = { variante?: keyof typeof variantes };
+type Variant = { variant?: keyof typeof variants };
 
-function classes(variante: keyof typeof variantes, className = "") {
-  return `${base} ${variantes[variante]} ${className}`;
+function classes(variant: keyof typeof variants, className = "") {
+  return `${base} ${variants[variant]} ${className}`;
 }
 
 export function ButtonLink({
-  variante = "azul",
+  variant = "blue",
   className,
   ...props
 }: ComponentProps<typeof SiteLink> & Variant) {
-  return <SiteLink className={classes(variante, className)} {...props} />;
+  return <SiteLink className={classes(variant, className)} {...props} />;
 }
 
-export function Button({ variante = "azul", className, ...props }: ComponentProps<"button"> & Variant) {
-  return <button className={classes(variante, className)} {...props} />;
+export function Button({ variant = "blue", className, ...props }: ComponentProps<"button"> & Variant) {
+  return <button className={classes(variant, className)} {...props} />;
 }

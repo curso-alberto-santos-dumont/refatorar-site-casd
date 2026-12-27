@@ -22,13 +22,14 @@ Ao escrever, revisar ou refatorar React/Next.js, use a skill `vercel-react-best-
 
 ## Convenções
 
-- Nomes de arquivos e pastas em inglês e kebab-case (ex.: `page-header.tsx`). Exceção: as pastas de rota em `src/app`, que seguem os endereços do site antigo, e nomes próprios.
-- Nomes de funções em inglês, incluindo componentes, seus tipos, handlers e estados (ex.: `PageHeader`, `handleSubmit`, `[menuOpen, setMenuOpen]`).
-- Textos exibidos no site, comentários e documentação em português.
+- Todo o código em inglês: arquivos, pastas, componentes, funções, tipos, props, variáveis, campos de dados, classes e cores do tema, ids e comentários.
+- Arquivos e pastas em kebab-case (ex.: `page-header.tsx`).
+- Exceções: pastas de rota em `src/app`, que seguem os endereços do site antigo, e nomes próprios.
+- Em português: textos exibidos no site (inclusive `alt`, `aria-label` e `metadata`), este `AGENTS.md`, o `README.md` e qualquer skill ou configuração de agente criada para o projeto. Skills de terceiros ficam no idioma original.
 - Componentes são de servidor por padrão. Use `"use client"` só na parte interativa e passe o conteúdo pronto como `children` ou prop (veja `carousel.tsx` e `youtube-video.tsx`).
 - Importe direto do arquivo do componente; não crie `index.ts` que reexporta.
 - Links: `SiteLink`, ou `ButtonLink` quando parecer botão. Eles tratam endereços externos e rotas pendentes.
-- Reaproveite `Heading`, `PageHeader`, `SocialLinksBanner`, `container-site` e as cores do tema (`amarelo`, `azul`, `azul-escuro`, `ciano`, `grafite`, `texto`) em vez de valores soltos.
+- Reaproveite `Heading`, `PageHeader`, `SocialLinksBanner`, `site-container` e as cores do tema (`brand-yellow`, `brand-blue`, `brand-blue-dark`, `brand-cyan`, `brand-gray`, `body`) em vez de valores soltos.
 - Telefone, e-mail, endereço e horários vêm sempre de `src/data/contact.ts`.
 - Imagens com `next/image` e `sizes`. Reduza fotos grandes antes de adicionar (até 2048 px em banners, 1200 px nas demais).
 - Acessibilidade: `alt` em português (vazio se decorativa), navegação por teclado e respeito a `prefers-reduced-motion`.
@@ -38,7 +39,7 @@ Ao escrever, revisar ou refatorar React/Next.js, use a skill `vercel-react-best-
 1. Mantenha a rota do site antigo, com barra final (ex.: `/nosso-time/` em `src/app/nosso-time/page.tsx`).
 2. Copie os textos do site antigo sem inventar conteúdo. Corrija só erros evidentes de digitação e avise sobre dados que pareçam desatualizados.
 3. Exporte `metadata` com `title`, `description` e `alternates.canonical`.
-4. Remova a rota de `rotasPendentes` em `src/data/navigation.ts` e inclua a página na tabela do `README.md`.
+4. Remova a rota de `pendingRoutes` em `src/data/navigation.ts` e inclua a página na tabela do `README.md`.
 5. Confira no navegador em desktop e celular.
 
 ## Decisões já tomadas

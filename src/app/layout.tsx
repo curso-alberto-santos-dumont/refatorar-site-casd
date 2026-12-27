@@ -23,13 +23,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="pt-BR" data-scroll-behavior="smooth" className={poppins.variable}>
       <body className="flex min-h-dvh flex-col">
         <a
-          href="#conteudo"
-          className="sr-only focus:not-sr-only focus:absolute focus:z-30 focus:bg-white focus:p-4 focus:text-azul"
+          href="#content"
+          className="sr-only focus:not-sr-only focus:absolute focus:z-30 focus:bg-white focus:p-4 focus:text-brand-blue"
         >
           Ir para o conteúdo
         </a>
         <Header />
-        <main id="conteudo" className="flex-1">
+        <main id="content" className="flex-1">
           {children}
         </main>
         <Footer />

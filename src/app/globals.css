@@ -1,4 +1,4 @@
-/* Só `src` gera classes: sem isso, os exemplos da skill em `.claude` entram no CSS. */
+/* Only scan `src`: otherwise the skill examples in `.claude` end up in the CSS. */
 @import "tailwindcss" source("../");
 
 @theme inline {
@@ -6,16 +6,16 @@
 }
 
 @theme {
-  --color-amarelo: #f9b342;
-  --color-azul: #3192b3;
-  --color-azul-escuro: #1c7d9e;
-  --color-ciano: #44aec3;
-  --color-grafite: #54595f;
-  --color-texto: #6b6b6b;
+  --color-brand-yellow: #f9b342;
+  --color-brand-blue: #3192b3;
+  --color-brand-blue-dark: #1c7d9e;
+  --color-brand-cyan: #44aec3;
+  --color-brand-gray: #54595f;
+  --color-body: #6b6b6b;
 
-  --animate-esteira: esteira 40s linear infinite;
+  --animate-marquee: marquee 40s linear infinite;
 
-  @keyframes esteira {
+  @keyframes marquee {
     to {
       transform: translateX(-50%);
     }
@@ -28,7 +28,7 @@
   }
 
   body {
-    @apply bg-white font-sans text-texto antialiased;
+    @apply bg-white font-sans text-body antialiased;
   }
 
   button:not(:disabled) {
@@ -36,7 +36,7 @@
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-amarelo;
+    @apply outline-2 outline-offset-2 outline-brand-yellow;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -46,12 +46,12 @@
   }
 }
 
-@utility container-site {
+@utility site-container {
   @apply mx-auto w-full max-w-6xl px-6;
 }
 
-/* Faixa com as bordas superior e inferior em "V" da página Nossa história. */
-@utility faixa-v {
+/* Band with "V"-shaped top and bottom edges, used on the history page. */
+@utility v-band {
   --v: clamp(1.25rem, 3vw, 2.75rem);
   clip-path: polygon(
     0 0,

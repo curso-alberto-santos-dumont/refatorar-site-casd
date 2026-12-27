@@ -2,40 +2,41 @@
 
 import { useEffect, useRef } from "react";
 
-const DURACAO_MS = 2000;
+const DURATION_MS = 2000;
 
 /**
- * Anima de 0 até `valor` quando entra na tela. O servidor já entrega o valor
- * final e os quadros são escritos direto no DOM, sem re-renderizar.
+ * Animates from 0 to `value` when it enters the viewport. The server already
+ * sends the final value, and frames are written straight to the DOM, without
+ * re-rendering.
  */
-export function Counter({ valor }: { valor: number }) {
+export function Counter({ value }: { value: number }) {
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const no = ref.current;
-    if (!no || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const node = ref.current;
+    if (!node || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    let quadro = 0;
-    const observador = new IntersectionObserver(([entrada]) => {
-      if (!entrada.isIntersecting) return;
-      observador.disconnect();
-      const inicio = performance.now();
+    let frame = 0;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      const start = performance.now();
 
-      const animate = (agora: number) => {
-        const progresso = Math.min(Math.max((agora - inicio) / DURACAO_MS, 0), 1);
-        no.textContent = String(Math.round(valor * progresso));
-        if (progresso < 1) quadro = requestAnimationFrame(animate);
+      const animate = (now: number) => {
+        const progress = Math.min(Math.max((now - start) / DURATION_MS, 0), 1);
+        node.textContent = String(Math.round(value * progress));
+        if (progress < 1) frame = requestAnimationFrame(animate);
       };
-      quadro = requestAnimationFrame(animate);
+      frame = requestAnimationFrame(animate);
     });
-    observador.observe(no);
+    observer.observe(node);
 
     return () => {
-      observador.disconnect();
-      cancelAnimationFrame(quadro);
-      no.textContent = String(valor);
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      node.textContent = String(value);
     };
-  }, [valor]);
+  }, [value]);
 
-  return <span ref={ref}>{valor}</span>;
+  return <span ref={ref}>{value}</span>;
 }

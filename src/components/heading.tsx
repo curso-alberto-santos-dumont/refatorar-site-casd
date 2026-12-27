@@ -1,17 +1,17 @@
 import type { ReactNode } from "react";
 
-const cores = { amarelo: "text-amarelo", azul: "text-azul", branco: "text-white" };
+const colors = { yellow: "text-brand-yellow", blue: "text-brand-blue", white: "text-white" };
 
 type HeadingProps = {
   children: ReactNode;
-  cor?: keyof typeof cores;
+  color?: keyof typeof colors;
   className?: string;
 };
 
-/** Título de seção (h2) padrão do site. */
-export function Heading({ children, cor = "amarelo", className = "" }: HeadingProps) {
+/** Default section heading (h2) of the site. */
+export function Heading({ children, color = "yellow", className = "" }: HeadingProps) {
   return (
-    <h2 className={`text-3xl leading-tight font-semibold md:text-4xl ${cores[cor]} ${className}`}>
+    <h2 className={`text-3xl leading-tight font-semibold md:text-4xl ${colors[color]} ${className}`}>
       {children}
     </h2>
   );

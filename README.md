@@ -22,4 +22,4 @@ npm run build
 | Nossa história | `/nossa-historia/` |
 | Contato | `/fale-conosco/` |
 
-Ao migrar uma nova página, crie a pasta em `src/app` e remova a rota de `rotasPendentes` em `src/data/navigation.ts`.
+Ao migrar uma nova página, crie a pasta em `src/app` e remova a rota de `pendingRoutes` em `src/data/navigation.ts`.
