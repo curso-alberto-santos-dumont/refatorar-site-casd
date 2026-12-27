@@ -1,4 +1,5 @@
-@import "tailwindcss";
+/* Só `src` gera classes: sem isso, os exemplos da skill em `.claude` entram no CSS. */
+@import "tailwindcss" source("../");
 
 @theme inline {
   --font-sans: var(--font-poppins), sans-serif;

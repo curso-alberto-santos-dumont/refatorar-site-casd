@@ -1,3 +1,49 @@
+# CASD - site em Next.js
+
+Nova versão do site da ONG Curso Alberto Santos Dumont, hoje em WordPress em https://cursosantosdumont.org.br. As páginas estão sendo migradas aos poucos: o site antigo é a referência de conteúdo, rotas e aparência.
+
+Stack: Next.js (App Router, Cache Components), React, TypeScript e Tailwind CSS 4. Gerenciador de pacotes: npm.
+
+## Comandos
+
+- `npm run dev`: desenvolvimento em http://localhost:3000
+- `npm run lint` e `npm run build`: rode os dois antes de concluir uma mudança. O build também checa os tipos. Não há testes automatizados.
+
+## Skill
+
+Ao escrever, revisar ou refatorar React/Next.js, use a skill `vercel-react-best-practices`, em `.claude/skills/vercel-react-best-practices/SKILL.md`. Os arquivos dela são cópia da versão da Vercel: não edite. Se ela divergir da documentação do Next instalado, siga a documentação.
+
+## Onde fica cada coisa
+
+- `src/app`: rotas e `globals.css` (cores, fontes e utilitários do tema)
+- `src/components`: componentes comuns
+- `src/data`: textos longos, listas, menu e contatos
+- `src/assets`: imagens, importadas de forma estática
+
+## Convenções
+
+- Código, nomes de arquivos e textos em português. Arquivos em kebab-case.
+- Componentes são de servidor por padrão. Use `"use client"` só na parte interativa e passe o conteúdo pronto como `children` ou prop (veja `carrossel.tsx` e `video-youtube.tsx`).
+- Importe direto do arquivo do componente; não crie `index.ts` que reexporta.
+- Links: `LinkSite`, ou `BotaoLink` quando parecer botão. Eles tratam endereços externos e rotas pendentes.
+- Reaproveite `Titulo`, `CabecalhoPagina`, `FaixaRedesSociais`, `container-site` e as cores do tema (`amarelo`, `azul`, `azul-escuro`, `ciano`, `grafite`, `texto`) em vez de valores soltos.
+- Telefone, e-mail, endereço e horários vêm sempre de `src/data/contato.ts`.
+- Imagens com `next/image` e `sizes`. Reduza fotos grandes antes de adicionar (até 2048 px em banners, 1200 px nas demais).
+- Acessibilidade: `alt` em português (vazio se decorativa), navegação por teclado e respeito a `prefers-reduced-motion`.
+
+## Migrar uma página
+
+1. Mantenha a rota do site antigo, com barra final (ex.: `/nosso-time/` em `src/app/nosso-time/page.tsx`).
+2. Copie os textos do site antigo sem inventar conteúdo. Corrija só erros evidentes de digitação e avise sobre dados que pareçam desatualizados.
+3. Exporte `metadata` com `title`, `description` e `alternates.canonical`.
+4. Remova a rota de `rotasPendentes` em `src/data/navegacao.ts` e inclua a página na tabela do `README.md`.
+5. Confira no navegador em desktop e celular.
+
+## Decisões já tomadas
+
+- O formulário de contato abre o programa de e-mail da pessoa (`mailto:`). Não troque por envio pelo site sem pedido.
+- A busca do cabeçalho antigo ficou de fora por enquanto.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

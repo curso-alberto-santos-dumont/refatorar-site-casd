@@ -8,9 +8,8 @@ const estiloCampo =
   "mt-1 block w-full rounded-sm border border-grafite/40 px-4 py-3 text-grafite focus:border-azul";
 
 /**
- * Ainda não há serviço de envio: o formulário abre o programa de e-mail da
- * pessoa com a mensagem pronta. Para enviar pelo site, troque `aoEnviar` por
- * uma Server Action.
+ * Por decisão do projeto, não envia pelo site: abre o programa de e-mail da
+ * pessoa com a mensagem pronta.
  */
 export function FormularioContato() {
   function aoEnviar(evento: FormEvent<HTMLFormElement>) {
